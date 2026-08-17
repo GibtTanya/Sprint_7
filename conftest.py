@@ -1,8 +1,9 @@
 import pytest
 from helpers import register_new_courier_and_return_login_password, generate_random_string
 import requests
-from constants import courier_create_url, courier_login_url, order_create_url, base_url
+from constants import courier_create_url, courier_login_url, order_create_url, base_url, test_order_data
 import json
+
 
 @pytest.fixture
 def new_courier_data():
@@ -33,17 +34,7 @@ def courier_id(registered_courier_data):
 
 @pytest.fixture
 def new_order_data():
-    return {
-        "firstName": "Naruto",
-        "lastName": "Uchiha",
-        "address": "Konoha, 142 apt.",
-        "metroStation": 4,
-        "phone": "+7 800 355 35 35",
-        "rentTime": 5,
-        "deliveryDate": "2020-06-06",
-        "comment": "Saske, come back to Konoha",
-        "color": []
-    }
+    return test_order_data.copy()
 
 @pytest.fixture
 def order_track(new_order_data):

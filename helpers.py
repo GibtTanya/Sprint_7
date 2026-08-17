@@ -37,15 +37,3 @@ def register_new_courier_and_return_login_password():
 
     # возвращаем список
     return login_pass
-
-def login(login, password):
-    payload = {
-        "login": login,
-        "password": password,
-    }
-    response = requests.post(courier_login_url, data=payload)
-    if response.status_code == 200:
-        return response.json()
-    else:
-        return response.status_code
-
