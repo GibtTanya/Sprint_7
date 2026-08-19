@@ -1,5 +1,5 @@
 import pytest
-from helpers import register_new_courier_and_return_login_password, generate_random_string
+from helpers import generate_register_data
 import requests
 from constants import courier_create_url, courier_login_url, order_create_url, base_url, test_order_data
 import json
@@ -7,15 +7,11 @@ import json
 
 @pytest.fixture
 def new_courier_data():
-    return {
-        'login': generate_random_string(10),
-        'password': generate_random_string(10),
-        'first_name': generate_random_string(10),
-    }   
+    return generate_register_data()  
 
 @pytest.fixture
 def registered_courier_data(new_courier_data):
-    res = requests.post(courier_create_url, new_courier_data)
+    requests.post(courier_create_url, new_courier_data)
     yield(new_courier_data)
     
 
